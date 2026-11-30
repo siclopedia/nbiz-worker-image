@@ -8,7 +8,7 @@
 if [ -f /runpod-volume/custom_nodes.zip ] && [ ! -d /runpod-volume/custom_nodes/ComfyUI-Impact-Pack ]; then
   echo "nbiz-worker: custom_nodes.zip を展開します"
   mkdir -p /runpod-volume/custom_nodes
-  unzip -q -o /runpod-volume/custom_nodes.zip -d /runpod-volume/custom_nodes || echo "nbiz-worker: custom_nodes.zip の展開に失敗しました" >&2
+  python -m zipfile -e /runpod-volume/custom_nodes.zip /runpod-volume/custom_nodes/ || echo "nbiz-worker: custom_nodes.zip の展開に失敗しました" >&2
 fi
 if [ -d /runpod-volume/custom_nodes ]; then
   mkdir -p /comfyui/custom_nodes

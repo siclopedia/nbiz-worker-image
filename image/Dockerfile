@@ -6,11 +6,7 @@
 # so ComfyUI and torch are identical to the plain endpoint.
 FROM runpod/worker-comfyui:5.10.0-base
 
-# unzip: used at container start to extract custom_nodes.zip from the volume.
-RUN apt-get update && apt-get install -y unzip \
-    && apt-get clean -y && rm -rf /var/lib/apt/lists/*
-
-# Install the Python dependencies of the two custom node packs NBtool uses.
+# The Python dependencies of the two custom node packs NBtool uses.
 # The repos are cloned only to read their requirements.txt, then deleted:
 # the node code stays out of the image.
 # - ComfyUI-Impact-Pack (ADtailer): segment-anything, scikit-image, ...
