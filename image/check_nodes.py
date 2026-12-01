@@ -12,6 +12,11 @@ while time.time() < deadline:
         if missing:
             print("MISSING NODES:", missing)
             sys.exit(1)
+        models = oi["UltralyticsDetectorProvider"]["input"]["required"]["model_name"][0]
+        if "bbox/face_yolov8m.pt" not in models:
+            print("DETECTOR MODELS MISSING:", models)
+            sys.exit(1)
+        print("detector models present:", models)
         print("all required nodes present:", need)
         sys.exit(0)
     except SystemExit:
