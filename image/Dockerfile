@@ -17,16 +17,8 @@ RUN git clone --depth 1 https://github.com/ltdrdata/ComfyUI-Impact-Pack.git /com
 # Bake the ADetailer detector models into the image. The worker does not
 # link models/ultralytics from the network volume, and the detector node
 # validates against the files present here, so they must ship in the image.
-RUN mkdir -p /comfyui/models/ultralytics/bbox /comfyui/models/ultralytics/segm \
-    && cd /comfyui/models/ultralytics/bbox \
-    && curl -fsSL -O https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8n.pt \
-    && curl -fsSL -O https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8s.pt \
-    && curl -fsSL -O https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt \
-    && curl -fsSL -O https://huggingface.co/Bingsu/adetailer/resolve/main/hand_yolov8n.pt \
-    && curl -fsSL -O https://huggingface.co/Bingsu/adetailer/resolve/main/hand_yolov8s.pt \
-    && cd /comfyui/models/ultralytics/segm \
-    && curl -fsSL -O https://huggingface.co/Bingsu/adetailer/resolve/main/person_yolov8n-seg.pt \
-    && curl -fsSL -O https://huggingface.co/Bingsu/adetailer/resolve/main/person_yolov8s-seg.pt
+COPY fetch_models.py /tmp/fetch_models.py
+RUN python /tmp/fetch_models.py
 
 # Build-time smoke test: start ComfyUI once (CPU) with both packs in place
 # so a broken dependency or node import fails HERE, not on a live worker.
