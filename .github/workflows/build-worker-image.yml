@@ -23,5 +23,5 @@ jobs:
           context: image
           push: true
           tags: |
-            ghcr.io/siclopedia/nbiz-worker-image:v2
+            ghcr.io/siclopedia/nbiz-worker-image:v3
             ghcr.io/siclopedia/nbiz-worker-image:latest
