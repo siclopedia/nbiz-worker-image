@@ -1,7 +1,7 @@
 import json, time, urllib.request, sys
 
 need = ["UltralyticsDetectorProvider", "FaceDetailer",
-        "OpenPosePreprocessor", "MiDaS-DepthMapPreprocessor",
+        "OpenposePreprocessor", "MiDaS-DepthMapPreprocessor",
         "CannyEdgePreprocessor", "LineArtPreprocessor"]
 deadline = time.time() + 280
 while time.time() < deadline:
