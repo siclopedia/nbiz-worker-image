@@ -1,18 +1,25 @@
-# NBtool worker image v3: the official worker-comfyui base with the two
+# NBtool worker image v5: the official worker-comfyui base with the
 # custom node packs NBtool uses baked in at /comfyui/custom_nodes, plus
-# their Python dependencies. No ENTRYPOINT override and no volume linking:
-# the container starts exactly like the stock worker-comfyui image, which
-# is the layout that passed the build-time smoke test below.
+# their Python dependencies. v5 adds ComfyUI-ppm (AttentionCouplePPM for
+# multi-character regional prompting) and ComfyUI-Inpaint-CropAndStitch
+# (InpaintCropImproved / InpaintStitchImproved) on top of v4.
+# No ENTRYPOINT override and no volume linking: the container starts
+# exactly like the stock worker-comfyui image, which is the layout that
+# passed the build-time smoke test below.
 FROM runpod/worker-comfyui:5.10.0-base
 
 RUN git clone --depth 1 https://github.com/ltdrdata/ComfyUI-Impact-Pack.git /comfyui/custom_nodes/ComfyUI-Impact-Pack \
     && git clone --depth 1 https://github.com/ltdrdata/ComfyUI-Impact-Subpack.git /comfyui/custom_nodes/ComfyUI-Impact-Subpack \
     && git clone --depth 1 https://github.com/Fannovel16/comfyui_controlnet_aux.git /comfyui/custom_nodes/comfyui_controlnet_aux \
+    && git clone --depth 1 https://github.com/pamparamm/ComfyUI-ppm.git /comfyui/custom_nodes/ComfyUI-ppm \
+    && git clone --depth 1 https://github.com/lquesada/ComfyUI-Inpaint-CropAndStitch.git /comfyui/custom_nodes/ComfyUI-Inpaint-CropAndStitch \
     && uv pip install -r /comfyui/custom_nodes/ComfyUI-Impact-Pack/requirements.txt \
     && uv pip install -r /comfyui/custom_nodes/ComfyUI-Impact-Subpack/requirements.txt \
     && uv pip install ultralytics \
     && uv pip install -r /comfyui/custom_nodes/comfyui_controlnet_aux/requirements.txt \
-    && uv pip install timm
+    && uv pip install timm \
+    && if [ -f /comfyui/custom_nodes/ComfyUI-ppm/requirements.txt ]; then uv pip install -r /comfyui/custom_nodes/ComfyUI-ppm/requirements.txt; fi \
+    && if [ -f /comfyui/custom_nodes/ComfyUI-Inpaint-CropAndStitch/requirements.txt ]; then uv pip install -r /comfyui/custom_nodes/ComfyUI-Inpaint-CropAndStitch/requirements.txt; fi
 
 # Bake the ADetailer detector models into the image. The worker does not
 # link models/ultralytics from the network volume, and the detector node
